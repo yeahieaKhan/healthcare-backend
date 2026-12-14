@@ -4,7 +4,11 @@ import { AdminController } from "./admin.controller";
 import { checkAuth } from "../../middleware/checkAuth";
 
 const router = Router();
-router.get("/", AdminController.getAllAdminAndSuperAdmin);
+router.get(
+  "/",
+  checkAuth(Role.ADMIN),
+  AdminController.getAllAdminAndSuperAdmin,
+);
 router.get("/:id", AdminController.getSingleAdmin);
 router.patch("/:id", AdminController.updatedAdmin);
 router.delete(
