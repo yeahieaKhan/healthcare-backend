@@ -10,7 +10,11 @@ router.get(
   AdminController.getAllAdminAndSuperAdmin,
 );
 router.get("/:id", AdminController.getSingleAdmin);
-router.patch("/:id", AdminController.updatedAdmin);
+router.patch(
+  "/:id",
+  checkAuth(Role.ADMIN, Role.SUPER_ADMIN),
+  AdminController.updatedAdmin,
+);
 router.delete(
   "/:id",
   checkAuth(Role.ADMIN, Role.SUPER_ADMIN),
