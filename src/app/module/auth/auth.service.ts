@@ -8,8 +8,6 @@ import { prisma } from "../../lib/prisma";
 import { jwtUtils } from "../../utils/jwt";
 import { tokenUtils } from "../../utils/token";
 import { IChangePasswordPayload } from "./auth.interface";
-import { userAc } from "better-auth/plugins/admin/access";
-import { email } from "zod";
 
 interface IRegisterPatientPayload {
   name: string;
