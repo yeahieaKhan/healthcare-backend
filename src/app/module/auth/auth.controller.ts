@@ -3,7 +3,6 @@ import { AuthService } from "./auth.service";
 import { tokenUtils } from "../../utils/token";
 import ms, { StringValue } from "ms";
 import { envVars } from "../../config/env";
-import { json, success } from "zod";
 import AppError from "../../errorHelpers/AppError";
 import { CookieUtils } from "../../utils/cookie";
 import { auth } from "../../lib/auth";
