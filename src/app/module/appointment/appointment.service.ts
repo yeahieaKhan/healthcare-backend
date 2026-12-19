@@ -3,6 +3,7 @@ import { IRequestUser } from "../../interfaces/requestUser";
 import { prisma } from "../../lib/prisma";
 import { IBookAppointmentPayload } from "./appointment.interface";
 import AppError from "../../errorHelpers/AppError";
+import { AppointmentStatus, Role } from "../../../../generated/prisma/enums";
 
 const bookAppointment = async (
   payload: IBookAppointmentPayload,
@@ -108,6 +109,84 @@ const getMyBookingAppoints = async (user: IRequestUser) => {
   return appointments;
 };
 
+const changeAppointmentStatus = async (
+  appointmentId: string,
+  appointmentStatus: AppointmentStatus,
+  user: IRequestUser,
+) => {
+  const appointmentData = await prisma.appointment.findUniqueOrThrow({
+    where: {
+      id: appointmentId,
+    },
+    include: {
+      doctor: true,
+    },
+  });
+
+  if (user?.role === Role.DOCTOR) {
+    if (!(user?.email === appointmentData.doctor.email))
+      throw new AppError(404, "This is not your appointment");
+  }
+
+  return await prisma.appointment.update({
+    where: {
+      id: appointmentId,
+    },
+    data: {
+      status: appointmentStatus,
+    },
+  });
+};
+
+const getMySingleAppointment = async (
+  appointmentId: string,
+  user: IRequestUser,
+) => {
+  const patientData = await prisma.patient.findUnique({
+    where: {
+      email: user?.email,
+    },
+  });
+
+  const doctorData = await prisma.doctor.findUnique({
+    where: {
+      email: user?.email,
+    },
+  });
+
+  let appointment;
+
+  if (patientData) {
+    appointment = await prisma.appointment.findFirst({
+      where: {
+        id: appointmentId,
+        patientId: patientData.id,
+      },
+      include: {
+        doctor: true,
+        schedule: true,
+      },
+    });
+  } else if (doctorData) {
+    appointment = await prisma.appointment.findFirst({
+      where: {
+        id: appointmentId,
+        doctorId: doctorData.id,
+      },
+      include: {
+        patient: true,
+        schedule: true,
+      },
+    });
+  }
+
+  if (!appointment) {
+    throw new AppError(404, "Appointment not found");
+  }
+
+  return appointment;
+};
+
 const getBookingById = async (id: string) => {
   const result = await prisma.appointment.findFirst();
 };
@@ -115,4 +194,5 @@ const getBookingById = async (id: string) => {
 export const AppointmentBookingService = {
   bookAppointment,
   getMyBookingAppoints,
+  changeAppointmentStatus,
 };

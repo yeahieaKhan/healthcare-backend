@@ -198,4 +198,5 @@ export const DoctorScheduleService = {
   getAllDoctorSchedules,
   getMyScheduleById,
   updateMyDoctorSchedule,
+  deleteMyDoctorSchedule,
 };

@@ -16,4 +16,9 @@ router.get(
   AppointmentController.getMyBookingAppoints,
 );
 
+router.patch(
+  "/change-appointment-status/:id",
+  checkAuth(Role.PATIENT, Role.DOCTOR, Role.ADMIN, Role.SUPER_ADMIN),
+  AppointmentController.changeAppointmentStatus,
+);
 export const AppointmentRouter = router;
