@@ -1,4 +1,4 @@
-import express from "express";
+import express, { type Request, type Response } from "express";
 import cors from "cors";
 
 import { IndexRouter } from "./app/routes";
@@ -14,6 +14,20 @@ const app = express();
 app.set("view engine", "ejs");
 app.set("views", path.resolve(process.cwd(), `src/app/template`));
 
+app.post(
+  "/webhook",
+  express.raw({ type: "application/json" }),
+  async (req: Request, res: Response) => {
+    console.log("Webhook received!");
+    console.log("Body:", req.body);
+    console.log("Headers:", req.headers);
+
+    return res.status(200).json({
+      success: true,
+      message: "Webhook received successfully",
+    });
+  },
+);
 app.use("/api/auth", toNodeHandler(auth));
 
 app.use(

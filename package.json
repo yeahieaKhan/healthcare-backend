@@ -14,6 +14,7 @@
     "studio": "prisma studio",
     "push": "prisma db push",
     "pull": "prisma db pull",
+    "stripe:webhook": "stripe listen --all-snapshot --forward-to localhost:5000/webhook",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {
@@ -50,6 +51,7 @@
     "multer-storage-cloudinary": "^4.0.0",
     "nodemailer": "^10.1.0",
     "pg": "^8.22.0",
+    "stripe": "^23.4.0",
     "zod": "^4.6.5"
   }
 }
