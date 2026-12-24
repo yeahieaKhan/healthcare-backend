@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./app/lib/auth";
 import path from "path";
+import { PaymentController } from "./app/module/payment/payment.controller";
 
 const app = express();
 
@@ -17,16 +18,7 @@ app.set("views", path.resolve(process.cwd(), `src/app/template`));
 app.post(
   "/webhook",
   express.raw({ type: "application/json" }),
-  async (req: Request, res: Response) => {
-    console.log("Webhook received!");
-    console.log("Body:", req.body);
-    console.log("Headers:", req.headers);
-
-    return res.status(200).json({
-      success: true,
-      message: "Webhook received successfully",
-    });
-  },
+  PaymentController.handlerStripeWebhookEvent,
 );
 app.use("/api/auth", toNodeHandler(auth));
 
