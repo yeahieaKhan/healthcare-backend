@@ -21,4 +21,11 @@ router.patch(
   checkAuth(Role.PATIENT, Role.DOCTOR, Role.ADMIN, Role.SUPER_ADMIN),
   AppointmentController.changeAppointmentStatus,
 );
+
+router.get(
+  "/my-single-appointment/:id",
+  checkAuth(Role.PATIENT, Role.DOCTOR),
+  AppointmentController.getMySingleAppointment,
+);
+
 export const AppointmentRouter = router;

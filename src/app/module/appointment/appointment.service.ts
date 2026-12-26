@@ -11,6 +11,18 @@ import {
 import { stripe } from "../../config/stripe.config";
 import { envVars } from "../../config/env";
 
+// all appointments
+const getAllAppointments = async () => {
+  const appointments = await prisma.appointment.findMany({
+    include: {
+      doctor: true,
+      patient: true,
+      schedule: true,
+    },
+  });
+  return appointments;
+};
+
 // booking with pay now
 
 const bookAppointment = async (
@@ -383,8 +395,68 @@ const initiatePayment = async (appointmentId: string, user: IRequestUser) => {
   };
 };
 
+const cancelUnpaidAppointments = async () => {
+  const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);
+
+  // ৩০ মিনিটের বেশি পুরনো unpaid অ্যাপয়েন্টমেন্ট খুঁজে বের করা
+  const unpaidAppointments = await prisma.appointment.findMany({
+    where: {
+      status: AppointmentStatus.SCHEDULED,
+      paymentStatus: PaymentStatus.UNPAID,
+      createdAt: {
+        lte: thirtyMinutesAgo,
+      },
+    },
+  });
+
+  let canceledCount = 0;
+
+  for (const appointment of unpaidAppointments) {
+    const canceled = await prisma.$transaction(async (tx) => {
+      // এখনও unpaid থাকলে তবেই বাতিল হবে
+      const result = await tx.appointment.updateMany({
+        where: {
+          id: appointment.id,
+          status: AppointmentStatus.SCHEDULED,
+          paymentStatus: PaymentStatus.UNPAID,
+        },
+        data: {
+          status: AppointmentStatus.CANCELED,
+        },
+      });
+
+      if (result.count === 0) return false;
+
+      await tx.payment.deleteMany({
+        where: {
+          appointmentId: appointment.id,
+        },
+      });
+
+      // ডাক্তারের স্লট আবার খালি করা
+      await tx.doctorSchedules.updateMany({
+        where: {
+          doctorId: appointment.doctorId,
+          scheduleId: appointment.scheduleId,
+        },
+        data: {
+          isBooked: false,
+        },
+      });
+
+      return true;
+    });
+
+    if (canceled) canceledCount++;
+  }
+
+  return { canceledCount };
+};
+
 export const AppointmentBookingService = {
   bookAppointment,
   getMyBookingAppoints,
   changeAppointmentStatus,
+  getMySingleAppointment,
+  cancelUnpaidAppointments,
 };

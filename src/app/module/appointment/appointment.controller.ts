@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { AppointmentBookingService } from "./appointment.service";
+import { IRequestUser } from "../../interfaces/requestUser";
 
 const createBookingAppointment = async (req: Request, res: Response) => {
   try {
@@ -65,8 +66,32 @@ const changeAppointmentStatus = async (req: Request, res: Response) => {
   }
 };
 
+const getMySingleAppointment = async (req: Request, res: Response) => {
+  try {
+    const appointmentId = req.params.id as string;
+    const user = req.user as IRequestUser;
+
+    const result = await AppointmentBookingService.getMySingleAppointment(
+      appointmentId,
+      user,
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Appointment retrieved successfully",
+      data: result,
+    });
+  } catch (error: any) {
+    res.status(200).json({
+      success: true,
+      message: "Appointment retrieved failed!",
+    });
+  }
+};
+
 export const AppointmentController = {
   createBookingAppointment,
   getMyBookingAppoints,
   changeAppointmentStatus,
+  getMySingleAppointment,
 };
