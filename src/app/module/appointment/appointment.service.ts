@@ -1,8 +1,8 @@
-import { uuidv7 } from "zod/mini";
 import { IRequestUser } from "../../interfaces/requestUser";
 import { prisma } from "../../lib/prisma";
 import { IBookAppointmentPayload } from "./appointment.interface";
 import AppError from "../../errorHelpers/AppError";
+import { v7 as uuidv7 } from "uuid";
 import {
   AppointmentStatus,
   PaymentStatus,
@@ -60,11 +60,11 @@ const bookAppointment = async (
   const videoCallingId = String(uuidv7());
 
   const result = await prisma.$transaction(async (tx) => {
-    const appointmentData = await prisma.appointment.create({
+    const appointmentData = await tx.appointment.create({
       data: {
         doctorId: payload.doctorId,
         patientId: patientData.id,
-        scheduleId: doctorSchedules.doctorId,
+        scheduleId: doctorSchedules.scheduleId,
         videoCallingId,
       },
     });
@@ -459,4 +459,5 @@ export const AppointmentBookingService = {
   changeAppointmentStatus,
   getMySingleAppointment,
   cancelUnpaidAppointments,
+  initiatePayment,
 };

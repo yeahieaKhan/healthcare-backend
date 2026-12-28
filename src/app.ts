@@ -35,7 +35,7 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 
-cron.schedule("*/2 * * * *", async () => {
+cron.schedule("*/55 * * * *", async () => {
   try {
     console.log("Running cron job to cancel unpaid appointments...");
     await AppointmentBookingService.cancelUnpaidAppointments();

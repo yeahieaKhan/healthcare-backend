@@ -19,7 +19,7 @@ const createBookingAppointment = async (req: Request, res: Response) => {
     return res.status(404).json({
       success: false,
       message: "Something went wrong",
-      error: error,
+      error: error.message,
     });
   }
 };
@@ -89,9 +89,30 @@ const getMySingleAppointment = async (req: Request, res: Response) => {
   }
 };
 
+const initiatePayment = async (req: Request, res: Response) => {
+  try {
+    const { appointmentId } = req.params;
+    const user = req.user;
+
+    const result = await AppointmentBookingService.initiatePayment(
+      appointmentId as string,
+      user,
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Payment session created successfully",
+      data: result,
+    });
+  } catch (error) {
+    throw error;
+  }
+};
+
 export const AppointmentController = {
   createBookingAppointment,
   getMyBookingAppoints,
   changeAppointmentStatus,
   getMySingleAppointment,
+  initiatePayment,
 };

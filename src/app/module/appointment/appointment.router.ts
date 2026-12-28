@@ -28,4 +28,9 @@ router.get(
   AppointmentController.getMySingleAppointment,
 );
 
+router.post(
+  "/initiate-payment/:appointmentId",
+  AppointmentController.initiatePayment,
+);
+
 export const AppointmentRouter = router;
