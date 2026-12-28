@@ -6,6 +6,7 @@ import { DoctorRouter } from "../module/doctor/doctor.router";
 import { AdminRouter } from "../module/admin/admin.router";
 import { ScheduleRoutes } from "../module/schedule/schedule.router";
 import { DoctorScheduleRouter } from "../module/doctorSchedule/doctorSchedule.router";
+import { AppointmentRouter } from "../module/appointment/appointment.router";
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use("/doctors", DoctorRouter);
 router.use("/admins", AdminRouter);
 router.use("/schedule", ScheduleRoutes);
 router.use("/doctorSchedule", DoctorScheduleRouter);
+router.use("/appointments", AppointmentRouter);
 
 export const IndexRouter = router;

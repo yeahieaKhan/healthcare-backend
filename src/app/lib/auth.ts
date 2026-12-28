@@ -77,6 +77,21 @@ export const auth = betterAuth({
           const user = await prisma.user.findUnique({
             where: { email },
           });
+
+          if (!user) {
+            console.error(
+              `User with email ${email} not found!. Cannot send verification otp`,
+            );
+            return;
+          }
+
+          if (user && user.role === Role.SUPER_ADMIN) {
+            console.error(
+              `User with email ${email} is a super admin. Skipping sending verification otp`,
+            );
+            return;
+          }
+
           if (user && !user.emailVerified) {
             sendEmail({
               to: email,
