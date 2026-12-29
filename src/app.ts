@@ -35,17 +35,17 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 
-cron.schedule("*/55 * * * *", async () => {
-  try {
-    console.log("Running cron job to cancel unpaid appointments...");
-    await AppointmentBookingService.cancelUnpaidAppointments();
-  } catch (error: any) {
-    console.error(
-      "Error occurred while canceling unpaid appointments:",
-      error.message,
-    );
-  }
-});
+// cron.schedule("*/25 * * * *", async () => {
+//   try {
+//     console.log("Running cron job to cancel unpaid appointments...");
+//     await AppointmentBookingService.cancelUnpaidAppointments();
+//   } catch (error: any) {
+//     console.error(
+//       "Error occurred while canceling unpaid appointments:",
+//       error.message,
+//     );
+//   }
+// });
 
 app.use("/api/v1", IndexRouter);
 

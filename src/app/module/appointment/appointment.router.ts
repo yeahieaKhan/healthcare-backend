@@ -30,6 +30,7 @@ router.get(
 
 router.post(
   "/initiate-payment/:appointmentId",
+  checkAuth(Role.PATIENT),
   AppointmentController.initiatePayment,
 );
 

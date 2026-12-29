@@ -15,7 +15,7 @@ const createBookingAppointment = async (req: Request, res: Response) => {
       message: "Appointment booking successfully",
       date: result,
     });
-  } catch (error) {
+  } catch (error: any) {
     return res.status(404).json({
       success: false,
       message: "Something went wrong",
@@ -91,7 +91,7 @@ const getMySingleAppointment = async (req: Request, res: Response) => {
 
 const initiatePayment = async (req: Request, res: Response) => {
   try {
-    const { appointmentId } = req.params;
+    const appointmentId = req.params.id;
     const user = req.user;
 
     const result = await AppointmentBookingService.initiatePayment(
