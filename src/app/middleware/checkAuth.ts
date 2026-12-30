@@ -5,7 +5,7 @@ import AppError from "../errorHelpers/AppError";
 import { prisma } from "../lib/prisma";
 import { envVars } from "../config/env";
 import { jwtUtils } from "../utils/jwt";
-import { error } from "console";
+
 import { CookieUtils } from "../utils/cookie";
 
 export const checkAuth =
