@@ -398,7 +398,6 @@ const initiatePayment = async (appointmentId: string, user: IRequestUser) => {
 const cancelUnpaidAppointments = async () => {
   const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);
 
-  // ৩০ মিনিটের বেশি পুরনো unpaid অ্যাপয়েন্টমেন্ট খুঁজে বের করা
   const unpaidAppointments = await prisma.appointment.findMany({
     where: {
       status: AppointmentStatus.SCHEDULED,
@@ -413,7 +412,6 @@ const cancelUnpaidAppointments = async () => {
 
   for (const appointment of unpaidAppointments) {
     const canceled = await prisma.$transaction(async (tx) => {
-      // এখনও unpaid থাকলে তবেই বাতিল হবে
       const result = await tx.appointment.updateMany({
         where: {
           id: appointment.id,
@@ -433,7 +431,6 @@ const cancelUnpaidAppointments = async () => {
         },
       });
 
-      // ডাক্তারের স্লট আবার খালি করা
       await tx.doctorSchedules.updateMany({
         where: {
           doctorId: appointment.doctorId,

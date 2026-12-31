@@ -7,12 +7,15 @@ import { AdminRouter } from "../module/admin/admin.router";
 import { ScheduleRoutes } from "../module/schedule/schedule.router";
 import { DoctorScheduleRouter } from "../module/doctorSchedule/doctorSchedule.router";
 import { AppointmentRouter } from "../module/appointment/appointment.router";
+import { PatientRouter } from "../module/patient/patient.router";
 
 const router = Router();
 
 router.use("/auth", authRouter);
 
 router.use("/specialty", SpecialtyRouter);
+
+router.use("/patient", PatientRouter);
 
 //user router
 router.use("/users", UserRouter);
